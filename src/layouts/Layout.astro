@@ -38,7 +38,7 @@ import Footer from "@/components/Footer.astro"
         <meta name="twitter:image" content={`${Astro.site}og-image.webp`} />
 
         <!-- Google Tag Manager -->
-        <script
+        <script is:inline
             async
             src="https://www.googletagmanager.com/gtm.js?id=GTM-KKDQ4K7Q"
         ></script>
@@ -50,7 +50,7 @@ import Footer from "@/components/Footer.astro"
             }
             gtag("js", new Date());
         </script>
-        
+
         <!-- End Google Tag Manager -->
 
         <title>{title}</title>

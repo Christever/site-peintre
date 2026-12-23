@@ -1,12 +1,13 @@
 ---
 import "@/styles/global.css"
+
 const {
     title = "MS Peinture - Artisan peintre à Bédarieux",
     description = "MS Peinture, artisan peintre à Bédarieux et ses alentours. Peinture intérieure, peinture extérieure accessible et pose de papier peint.",
-    noindex=false,
+    noindex = false,
 } = Astro.props;
 
-import Header  from "@/components/Header.astro"
+import Header from "@/components/Header.astro"
 import Footer from "@/components/Footer.astro"
 ---
 
@@ -17,7 +18,7 @@ import Footer from "@/components/Footer.astro"
 
         <link rel="icon" type="image/png" href="/mspeinture/favicon.png" />
         <link rel="apple-touch-icon" href="/mspeinture/apple-touch-icon.png" />
-        
+
         <meta name="viewport" content="width=device-width" />
 
         <meta name="description" content={description} />
@@ -36,35 +37,54 @@ import Footer from "@/components/Footer.astro"
         <meta name="twitter:description" content={description} />
         <meta name="twitter:image" content={`${Astro.site}og-image.webp`} />
 
+        <!-- Google Tag Manager -->
+        <script
+            async
+            src="https://www.googletagmanager.com/gtm.js?id=GTM-KKDQ4K7Q"
+        ></script>
+
+        <script is:inline>
+            window.dataLayer = window.dataLayer || [];
+            function gtag() {
+                dataLayer.push(arguments);
+            }
+            gtag("js", new Date());
+        </script>
+        
+        <!-- End Google Tag Manager -->
+
         <title>{title}</title>
 
-        <script type="application/ld+json" set:html={JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "LocalBusiness",
-            "name": "MS PEINTURE",
-            "url": "https://www.steverlynck.fr/mspeinture/",
-            "logo": "https://www.steverlynck.fr/mspeinture/logo-ms-peinture.jpg",
-            "image": "https://www.steverlynck.fr/mspeinture/og-image.webp",
-            "telephone": "+33787982071",
-            "email": "mspeinture-contact@steverlynck.fr",
-            "address": {
-                "@type": "PostalAddress",
-                "streetAddress": "7 avenue Abbé Tarroux",
-                "postalCode": "34600",
-                "addressLocality": "Bédarieux",
-                "addressCountry": "FR"
-            },
-            "areaServed": {
-                "@type": "City",
-                "name": "Bédarieux"
-            },
-            "priceRange": "€€"
-        })} />
+        <script
+            type="application/ld+json"
+            set:html={JSON.stringify({
+                "@context": "https://schema.org",
+                "@type": "LocalBusiness",
+                "name": "MS PEINTURE",
+                "url": "https://www.steverlynck.fr/mspeinture/",
+                "logo": "https://www.steverlynck.fr/mspeinture/logo-ms-peinture.jpg",
+                "image": "https://www.steverlynck.fr/mspeinture/og-image.webp",
+                "telephone": "+33787982071",
+                "email": "mspeinture-contact@steverlynck.fr",
+                "address": {
+                    "@type": "PostalAddress",
+                    "streetAddress": "7 avenue Abbé Tarroux",
+                    "postalCode": "34600",
+                    "addressLocality": "Bédarieux",
+                    "addressCountry": "FR"
+                },
+                "areaServed": {
+                    "@type": "City",
+                    "name": "Bédarieux"
+                },
+                "priceRange": "€€"
+            })}
+        />
     </head>
 
     <body class="min-h-screen bg-slate-50 text-slate-900">
-        <Header/>
+        <Header />
         <slot />
-        <Footer/>
+        <Footer />
     </body>
 </html>
